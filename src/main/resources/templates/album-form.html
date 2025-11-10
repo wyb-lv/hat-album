@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/album-form.css">
+    <script src="/album-form.js"></script>
+    <title>Create | Edit</title>
+</head>
+<body>
+<h1>Create | Edit Product</h1>
+
+<!-- Display general error messages -->
+<div th:if="${saveError}" style="color: red; margin-bottom: 10px;">
+    <p th:text="${saveError}"></p>
+</div>
+
+<form th:action="@{/album/save}" method="POST" th:object="${selectedOne}">
+    <p>
+        <label for="id">ID</label>
+        <input type="text" id="id" th:field="*{id}"/> <!-- *{id} ~ selectedOne.id -->
+        <span style="color: red" th:errors="*{id}"></span>
+        <span style="color: red" th:if="${duplicated}" th:text="${duplicated}"></span>
+        <span style="color: red" th:if="${idRequired}" th:text="${idRequired}"></span>
+        <!-- th:field đóng 2 vai trò:
+        1: Tự sinh 1 att cho ô text này tên là name = tên cột đang chỉ định, tên cột map vài obj ở trên sinh ra name ="id"
+        2: Điền value của cột vào ô text -->
+    </p>
+
+    <p>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" th:field="*{name}"/>
+        <span style="color: red" th:errors="*{name}"></span>
+    </p>
+
+    <p>
+        <label for="year">Year Release</label>
+        <input type="number" id="year" th:field="*{year}"/>
+        <span style="color: red" th:errors="*{year}"></span>
+    </p>
+
+    <p>
+        <label for="price">Price</label>
+        <input type="number" step="0.01" id="price" th:field="*{price}"/>
+        <span style="color: red" th:errors="*{price}"></span>
+    </p>
+
+    <p>
+        <label for="description">Description</label>
+        <input type="text" id="description" th:field="*{description}"/>
+    </p>
+
+    <p>
+        <label for="cate">Category</label>
+        <select id="cate" th:field="*{category.id}" required>
+            <option value="">-- Select Category --</option>
+            <option th:each="c : ${cates}"
+                    th:value="${c.id}"
+                    th:text="${c.name}"
+                    th:selected="${selectedOne.category != null and selectedOne.category.id == c.id}">
+            </option>
+        </select>
+        <span style="color: red" th:errors="*{category}"></span>
+    </p>
+
+    <p>
+        <button type="submit">Save</button>
+    </p>
+</form>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
+    <!-- albums.html -->
+    <link rel="stylesheet" href="/albums.css">
+    <script src="/albums.js"></script>
+    <title>List of Album</title>
+</head>
+<body>
+    <h1>List of HAT Album</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Year</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="album : ${albums}">
+                <td th:text="${album.id}"></td>
+                <td th:text="${album.name}"></td>
+                <td th:text="${album.year}"></td>
+                <td th:text="${album.price}"></td>
+                <td th:text="${album.description}", style="width: 550px;"></td>
+                <td th:text="${album.category.name}"></td>
+                <td>
+                    <a th:href="@{'/album/edit/' + ${album.id}}">Update</a> |
+                    <a th:href="@{'/album/delete/' + ${album.id}}" onclick="return confirm('Are you sure ?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        <button>
+            <a th:href="@{'/album/new'}">Add Album</a>
+        </button>
+    </p>
+</body>
+</html>

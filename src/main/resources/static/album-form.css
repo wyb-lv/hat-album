@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Georgia&family=Open+Sans:wght@400;600&display=swap');
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 30px;
+    background-color: #FDF6EC; /* Soft ivory */
+    color: #333333; /* Dark charcoal */
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #F7EDE2; /* Slightly darker ivory */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid #D4A017; /* Muted gold border */
+}
+
+h1 {
+    font-family: 'Georgia', serif;
+    color: #4A2C2A; /* Deep burgundy */
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+form {
+    display: grid;
+    gap: 20px;
+}
+
+label {
+    font-family: 'Georgia', serif;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4A2C2A; /* Deep burgundy */
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D4A017; /* Muted gold */
+    border-radius: 6px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    background-color: #FDF6EC; /* Soft ivory */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #B88E14; /* Slightly darker gold */
+    box-shadow: 0 0 5px rgba(212, 160, 23, 0.3);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+button {
+    background: linear-gradient(to right, #D4A017, #B88E14); /* Gold gradient */
+    color: #FFFFFF;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(to right, #B88E14, #A07C12); /* Darker gold gradient */
+}
+
+.error {
+    color: #4A2C2A; /* Deep burgundy */
+    font-size: 14px;
+    margin-top: 8px;
+    font-family: 'Open Sans', sans-serif;
+}
